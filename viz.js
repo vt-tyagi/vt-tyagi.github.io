@@ -3,7 +3,8 @@
   Everything here is a synthetic, illustrative simulation — not real radar data.
 */
 const WX = (() => {
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduce = false; // always animate
   const TAU = Math.PI * 2, DEG = Math.PI / 180;
 
   /* ---------- Colour scales ---------- */
