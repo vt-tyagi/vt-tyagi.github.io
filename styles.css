@@ -310,7 +310,13 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .focus-badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #fff; animation: focus-blink 1s steps(2, start) infinite; }
 @keyframes focus-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(248, 0, 253, .55); } 50% { box-shadow: 0 0 0 8px rgba(248, 0, 253, 0); } }
 @keyframes focus-blink { to { visibility: hidden; } }
-@media (prefers-reduced-motion: reduce) { .focus-badge, .focus-badge::before { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; }
+  .gauge__bar i { width: var(--w); }
+  @view-transition { navigation: none; }
+}
 .area__papers { list-style: none; padding: 0; margin: 20px 0 0; border-top: 1px solid var(--line); }
 .area__papers li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: .88rem; color: var(--muted); }
 .area__papers li span { font: 600 .72rem var(--mono); color: var(--accent); margin-right: 8px; }
