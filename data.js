@@ -156,9 +156,9 @@ const SITE = {
       title: "2019 Kerala Extreme Rainfall Event: Insights from Dual-Polarized Doppler Weather Radar Observations",
       venue: "", doi: "10.46620/26-0097" },
 
-    { type: "review", year: 2026, authors: "Albert, V. A., Tyagi, V., Das, S.",
-      title: "Long-Term Assessment of Rain Type Classification using Ground Radar Against Spaceborne Radar in the Northeast Orographic Region of India",
-      venue: "Under revision — Atmospheric Research" },
+    // { type: "review", year: 2026, authors: "Albert, V. A., Tyagi, V., Das, S.",
+    //   title: "Long-Term Assessment of Rain Type Classification using Ground Radar Against Spaceborne Radar in the Northeast Orographic Region of India",
+    //   venue: "Under revision — Atmospheric Research" },
 
     { type: "conference", year: 2025, authors: "Tyagi, V., Das, S.",
       title: "Integration of clutter mitigation algorithm into PYIWR framework: A Python toolkit for analyzing weather radar data",
