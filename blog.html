@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog — Dr. Vaibhav Tyagi</title>
+  <meta name="description" content="Personal reflections on research, learning, technology and the use of AI by Vaibhav Tyagi.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="blog.css">
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem('vt-theme-v2') || 'light'; } catch (e) {}</script>
+</head>
+<body data-page="blog">
+  <header id="site-header"></header>
+  <main>
+    <section class="page-hero">
+      <canvas class="flow-bg" data-flow data-flow-sparse aria-hidden="true"></canvas>
+      <div class="container">
+        <p class="tag">Notes &amp; reflections</p>
+        <h1>Blog</h1>
+        <div class="blog-intro">
+          <p>Personal reflections on research, learning, technology, and ideas that I have found worth sharing.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section section--panel">
+      <div class="container">
+        <div class="blog-list">
+          <article class="blog-card">
+            <div>
+              <div class="blog-card__meta">Personal reflection · Learning &amp; AI</div>
+              <h2><a href="blog-ai-learning.html">Don’t Let AI Make You Skip the Learning Curve</a></h2>
+              <p>A personal reflection on learning to code, developing problem-solving skills, and using AI without losing the habit of thinking independently.</p>
+            </div>
+            <a class="blog-card__arrow" href="blog-ai-learning.html" aria-label="Read the article">→</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer" class="footer"></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="data.js"></script>
+  <script src="viz.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>
