@@ -1,109 +1,399 @@
+
 <!doctype html>
 <html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=1280">
+
   <title>Don’t Let AI Make You Skip the Learning Curve — Vaibhav Tyagi</title>
-  <meta name="description" content="A personal reflection on learning to code, developing computational thinking, and using AI without losing the learning process.">
+
+  <meta name="description" content="A personal reflection on using AI as a learning companion without losing the ability to think, experiment and solve problems independently.">
+
+  <meta name="author" content="Vaibhav Tyagi">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'><rect width='34' height='34' rx='9' fill='%23071520'/><circle cx='17' cy='17' r='11' fill='none' stroke='%232ee6d6' stroke-opacity='.5'/><path d='M17 17 L17 6 A11 11 0 0 1 26.5 11.5 Z' fill='%232ee6d6' fill-opacity='.6'/><circle cx='22.5' cy='12' r='2' fill='%23fdf802'/><circle cx='11.5' cy='21.5' r='1.7' fill='%23fd0000'/></svg>">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="blog.css">
-  <script>try { document.documentElement.dataset.theme = localStorage.getItem('vt-theme-v2') || 'light'; } catch (e) {}</script>
+
+  <script>
+    try {
+      document.documentElement.dataset.theme =
+        localStorage.getItem('vt-theme-v2') || 'light';
+    } catch (e) {}
+  </script>
+
+  <style>
+    /* Article layout */
+    .article-section {
+      padding: 64px 0 90px;
+    }
+
+    .article-container {
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .article-header {
+      margin-bottom: 42px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .article-header h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      line-height: 1.12;
+      max-width: 850px;
+      margin: 0 0 22px;
+    }
+
+    .article-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      color: var(--muted);
+      font: 500 .76rem var(--mono);
+      letter-spacing: .04em;
+    }
+
+    .article-meta span + span::before {
+      content: "·";
+      margin-right: 12px;
+      color: var(--accent);
+    }
+
+    .article-body {
+      font-size: 1.04rem;
+      line-height: 1.85;
+      color: var(--text);
+    }
+
+    .article-body p {
+      margin: 0 0 23px;
+    }
+
+    .article-body h2 {
+      font-size: clamp(1.55rem, 3vw, 2rem);
+      line-height: 1.25;
+      margin: 55px 0 22px;
+      padding-top: 8px;
+    }
+
+    .article-body h2::before {
+      content: "";
+      display: block;
+      width: 38px;
+      height: 3px;
+      margin-bottom: 17px;
+      background: var(--accent);
+      border-radius: 3px;
+    }
+
+    .article-body a {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .article-body strong {
+      font-weight: 600;
+    }
+
+    .article-body em {
+      color: var(--muted);
+    }
+
+    .article-body .standalone-question {
+      font-family: var(--display);
+      font-size: 1.3rem;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--accent);
+      margin: 30px 0;
+    }
+
+    .article-closing {
+      margin-top: 48px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+
+    .article-author {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 5px !important;
+    }
+
+    .article-disclosure {
+      color: var(--muted);
+      font-size: .88rem;
+      font-style: italic;
+      margin-bottom: 0 !important;
+    }
+
+    .article-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 38px;
+      font-weight: 600;
+      font-size: .9rem;
+    }
+
+    @media (max-width: 700px) {
+      .article-section {
+        padding: 42px 0 65px;
+      }
+
+      .article-header h1 {
+        font-size: 2.35rem;
+      }
+
+      .article-body {
+        font-size: 1rem;
+      }
+
+      .article-body h2 {
+        margin-top: 42px;
+      }
+    }
+  </style>
 </head>
+
 <body data-page="blog">
+
+  <!-- Shared website navigation -->
   <header id="site-header"></header>
+
   <main>
+
+    <!-- Page heading -->
     <section class="page-hero">
       <canvas class="flow-bg" data-flow data-flow-sparse aria-hidden="true"></canvas>
+
       <div class="container">
-        <a class="essay-back" href="blog.html">← Back to blog</a>
+        <p class="tag">BLOG / PERSONAL REFLECTIONS</p>
+        <!-- <h1>Ideas, experiences &amp; reflections</h1>
+        <p class="page-hero__lead">
+          Thoughts on learning, research, technology and the experiences
+          that shape the way we approach problems.
+        </p> -->
       </div>
     </section>
-    <section class="section section--panel">
-      <article class="container essay-wrap">
-        <header class="essay-header">
-          <p class="tag">Personal reflection · Learning &amp; AI</p>
+
+    <!-- Full essay -->
+    <section class="article-section section--panel">
+
+      <article class="article-container">
+
+        <header class="article-header">
+          <p class="tag">LEARNING · ARTIFICIAL INTELLIGENCE</p>
+
           <h1>Don’t Let AI Make You Skip the Learning Curve</h1>
-          <p class="essay-deck">A personal reflection on learning, problem-solving, and using AI without losing the ability to think independently.</p>
-          <p class="essay-meta">Vaibhav Tyagi · Personal essay</p>
+
+          <div class="article-meta">
+            <span>Vaibhav Tyagi</span>
+            <span>Personal reflection</span>
+          </div>
         </header>
 
-        <div class="essay-body">
-          <p>I still remember the frustration of trying to make a programme work and having no idea why it refused to.</p>
+        <div class="article-body">
 
-          <p>During my B.Sc. in Physics at the University of Delhi, Fortran and Scilab were introduced as part of our coursework. We discussed problems in our friend groups, searched the internet for explanations, tried different approaches, made mistakes, and eventually figured things out. It was slow. Sometimes it was annoying. But the effort of finding an answer was itself a lesson.</p>
+          <p>
+            I often think about this in the context of calculators. A calculator
+            makes calculations easier and saves time, but before using one,
+            we first learn basic arithmetic. We know that 2 + 2 equals 4,
+            even without a calculator. We use calculators to make calculations
+            faster, handle more complex operations, and reduce the effort involved.
+          </p>
 
-          <p>That experience shaped how I approach problems even today.</p>
+          <p>
+            But imagine reaching a point where we cannot even work out
+            2 + 2 without using a calculator.
+          </p>
+
+          <p>
+            I see a similar possibility with AI. We should use it to make our
+            work easier, explore new approaches, and handle tasks more efficiently.
+            But we should not become so dependent on it that we lose the ability
+            to think through a problem or develop a solution ourselves.
+            AI should assist our understanding, not become a substitute for it.
+          </p>
+
+          <h2>Personal Experience</h2>
+
+          <p>
+            I still remember the frustration of trying to make a programme work
+            and having no idea why it refused to. During my B.Sc. in Physics at
+            the University of Delhi, Fortran and Scilab were introduced as part
+            of our coursework. We discussed problems in our friend groups,
+            searched the internet for explanations, tried different approaches,
+            made mistakes, and eventually figured things out. It was slow.
+            Sometimes it was annoying. But the effort of finding an answer
+            was itself a lesson.
+          </p>
+
+          <p>
+            That experience shaped how I approach problems even today.
+          </p>
 
           <h2>The problems that taught me how to think</h2>
 
-          <p>One experience I particularly remember from my undergraduate days was working with the <a href="https://scilab.in/textbook_run/3985/13/1" target="_blank" rel="noopener">Scilab Textbook Companion (TBC)</a> programme under FOSSEE. It allowed us to work through solved examples from standard textbooks by implementing them in Scilab. I remember working on examples from <em>Thermal Physics</em> by S. Garg, R. Bansal and Ghosh. The exercise involved understanding the problem, working through the mathematical solution, and then translating each step into a Scilab programme. It required us to think about the logic, the sequence of calculations, and how to implement the solution computationally. It was much more than a programming exercise; it helped me develop a way of approaching problems logically.</p>
+          <p>
+            One experience I particularly remember from my undergraduate days
+            was working with the Scilab Textbook Companion (TBC) programme
+            under FOSSEE IIT Indore. As part of this initiative, we implemented
+            the solved examples from standard textbooks using Scilab.
+            I remember working on examples from <em>Thermal Physics</em>
+            by S. Garg, R. Bansal and Ghosh
+            (<a href="https://scilab.in/textbook_run/3985/13/1"
+                target="_blank"
+                rel="noopener noreferrer">view the Scilab Textbook Companion example</a>).
+          </p>
 
-          <p>In today’s AI era, a similar task could probably be completed in a few minutes by providing a solved example to an AI tool and asking it to generate the corresponding Scilab or Python code. What took me months of understanding, coding, testing, and debugging can now be done almost instantly. But this also makes me wonder: if I had simply generated the code instead of going through that entire process, would I have developed the same understanding of computational problem-solving?</p>
+          <p>
+            The exercise involved understanding the problem, working through
+            the mathematical solution, and then translating each step into
+            a Scilab programme. It required us to think about the logic,
+            the sequence of calculations, and how to implement the solution
+            computationally. Looking back, this was much more than a programming
+            exercise; it helped me develop a way of approaching problems logically.
+          </p>
 
-          <p>Later, I moved from Scilab to MATLAB. Stack Overflow became one of my most useful learning resources. Whenever I encountered an error or struggled with an implementation, I searched for solutions, read discussions, compared approaches, and tried them myself. Sometimes the first solution worked. Sometimes it did not. But every attempt added something to my understanding.</p>
+          <p>
+            In today's AI era, a similar task could probably be completed in
+            a few minutes by providing a solved example to an AI tool and asking
+            it to generate the corresponding Scilab or Python code. What took me
+            months of understanding, coding, testing, and debugging can now be
+            done almost instantly. But this also makes me wonder: if I had simply
+            generated the code instead of going through that entire process,
+            would I have developed the same understanding of computational
+            problem-solving?
+          </p>
 
-          <p>During my master’s, my research projects further reinforced the same idea. Computational work was not just about writing code. It required understanding the underlying physics, identifying the actual problem, choosing an approach, and then implementing it.</p>
+          <h2>AI changes the speed and should not change the purpose</h2>
 
-          <p>When I joined IIT Indore for my PhD, Python became my primary programming language. I still remember our Remote Sensing course, where we started from the basics, including installing Python, setting up Conda environments, and learning to work with different packages. What might seem routine today was an important part of the learning process then.</p>
+          <p>
+            Today, AI has changed this process considerably. Tasks that once
+            required hours of searching, debugging, reading documentation,
+            and experimenting can sometimes be completed in minutes.
+            AI can explain a concept, suggest an approach, write code,
+            identify errors, and even provide a complete solution.
+          </p>
 
-          <p>Across all these years, one thing remained common. The programming language was only a tool. The real learning was in understanding what needed to be done and why.</p>
+          <p>
+            I use AI myself, and I see its potential. It can be an excellent
+            learning companion when used thoughtfully. However, I also see it
+            as a concern, particularly for students and recent graduates
+            who are just beginning their learning journeys.
+          </p>
 
-          <h2>AI changes the speed, not the purpose</h2>
+          <p class="standalone-question">
+            Are we sometimes skipping the very process that helps us learn?
+          </p>
 
-          <p>Today, AI has changed this process considerably. Tasks that once required hours of searching, debugging, reading documentation, and experimenting can sometimes be completed in minutes. AI can explain a concept, suggest an approach, write code, identify errors, and even provide a complete solution.</p>
-
-          <p>I use AI myself, and I see its potential. It can be an excellent learning companion when used thoughtfully. However, I also have a concern, particularly for students and recent graduates who are just beginning their professional journeys.</p>
-
-          <p>Are we sometimes skipping the very process that helps us learn?</p>
-
-          <p>There is a difference between using AI to understand how a problem can be solved and using it simply to obtain a solution. If we ask AI to write a programme, prepare an analysis, or solve an assignment before trying to understand the problem ourselves, we may finish quickly, but we also miss the opportunity to develop our own reasoning.</p>
-
-          <p>I often think about this in the context of calculators. A calculator makes calculations easier and saves time, but before using one, we first learn basic arithmetic. We know that 2 + 2 = 4, even without a calculator. We use calculators to make calculations faster, handle more complex operations, and reduce the effort involved.</p>
-
-          <p>But imagine reaching a point where we cannot even work out 2 + 2 without using a calculator.</p>
-
-          <p>I see a similar possibility with AI. We should use it to make our work easier, explore new approaches, and handle tasks more efficiently. But we should not become so dependent on it that we lose the ability to think through a problem or develop a solution ourselves. AI should assist our understanding, not become a substitute for it.</p>
+          <p>
+            There is a difference between using AI to understand how a problem
+            can be solved and using it simply to obtain a solution. If we ask AI
+            to write a programme, prepare an analysis, or solve an assignment
+            before trying to understand the problem ourselves, we may finish
+            quickly, but we also miss the opportunity to develop our own reasoning.
+          </p>
 
           <h2>How should we approach AI as students and graduates?</h2>
 
-          <p>I would suggest a simple approach. Before asking AI for a solution, spend some time with the problem yourself. Try to break it into smaller steps. Think about possible approaches. Write a basic solution, even if it is incomplete.</p>
+          <p>
+            I would suggest a simple approach. Before asking AI for a solution,
+            spend some time with the problem yourself. Try to break it into
+            smaller steps. Think about possible approaches. Write a basic
+            solution, even if it is incomplete.
+          </p>
 
-          <p>If you get stuck, use AI to understand where you are going wrong rather than immediately asking it to do everything for you.</p>
+          <p>
+            If you get stuck, use AI to understand where you are going wrong
+            rather than immediately asking it to do everything for you.
+          </p>
 
-          <p>When AI provides code or an explanation, do not stop at obtaining the output. Read the code, question the approach, understand the logic, and try to modify it. Ask yourself whether you could explain the solution to a friend or reproduce it without AI.</p>
-
-          <p>There is also a difference between productive struggle and unproductive friction. Wrestling with the logic of a problem is valuable. Fighting a broken installation or a typo for three hours is not. Use AI to remove the friction, but protect the thinking.</p>
-
-          <p>These small efforts gradually build confidence. Eventually, we encounter problems for which no ready-made solution exists. That is when our own understanding becomes important.</p>
+          <p>
+            When AI provides code or an explanation, do not stop at obtaining
+            the output. Read the code, question the approach and try to
+            understand the logic. There is also a difference between productive
+            struggle and unproductive friction. Wrestling with the logic of
+            a problem is valuable. Fighting a broken installation or a typo
+            for three hours is not. Use AI to remove the friction, but protect
+            the thinking.
+          </p>
 
           <h2>What will remain valuable?</h2>
 
-          <p>Technology will continue to change. Programming languages, software packages, and AI tools will keep evolving. The tools we use today may look very different a few years from now.</p>
+          <p>
+            Technology will continue to change. Programming languages,
+            software packages, and AI tools will keep evolving. The tools
+            we use today may look very different a few years from now.
+          </p>
 
-          <p>But the ability to understand a problem, think critically, develop a logical approach, and evaluate whether a solution is correct will remain important.</p>
+          <p>
+            But the ability to understand a problem, think critically,
+            develop a logical approach, and evaluate whether a solution
+            is correct will remain important.
+          </p>
 
-          <p>I am still learning, and I continue to use new tools in my research. But one habit I want to carry forward from my student days is the habit of exploring, questioning, experimenting, and figuring things out.</p>
+          <p>
+            I am still learning, and I continue to use new tools in my research.
+            But one habit I want to carry forward from my student days is the
+            habit of exploring, questioning, experimenting, and figuring
+            things out.
+          </p>
 
-          <p>My advice to recent graduates is simple: use AI, explore it, and learn from it. But do not let it replace the process of learning. Do not be in such a hurry to reach the solution that you miss the learning curve along the way.</p>
+          <p>
+            My advice to recent graduates is simple: use AI, explore it,
+            and learn from it. But do not let it replace the process of learning.
+            Do not be in such a hurry to reach the solution that you miss
+            the learning curve along the way.
+          </p>
 
-          <p>Because, in the long run, what you understand and what you can independently do will matter much more than how quickly you can generate an answer.</p>
+          <p>
+            Because, in the long run, what you understand and what you can
+            independently do will matter much more than how quickly you
+            can generate an answer.
+          </p>
+
+          <!-- Author information -->
+          <footer class="article-closing">
+            <p class="article-author">Vaibhav Tyagi</p>
+
+            <p class="article-disclosure">
+              Personal reflections and experiences.
+              Writing refined with the assistance of AI.
+            </p>
+          </footer>
+
+          <a class="article-back" href="index.html">
+            <span aria-hidden="true">←</span> Back to homepage
+          </a>
+
         </div>
-
-        <footer class="essay-signoff">
-          <strong>Vaibhav Tyagi</strong>
-          Personal reflections and experiences. Writing refined with the assistance of AI.
-        </footer>
-        <a class="essay-back" href="blog.html">← Back to blog</a>
       </article>
+
     </section>
+
   </main>
+
+  <!-- Shared website footer -->
   <footer id="site-footer" class="footer"></footer>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Existing website scripts -->
   <script src="data.js"></script>
-  <script src="viz.js"></script>
+  <script src="viz.js?v=2"></script>
   <script src="site.js"></script>
+
 </body>
 </html>
