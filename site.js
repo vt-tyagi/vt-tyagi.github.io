@@ -26,6 +26,7 @@
     ["experience", "experience.html", "Education & Experience"],
     ["awards", "awards.html", "Awards &amp; Recognition"],
     ["gallery", "gallery.html", "Gallery"],
+    ["blog", "blog.html", "Blog"],
     ["contact", "contact.html", "Contact"]
   ];
   const MARK = `<svg class="brand__mark" viewBox="0 0 34 34" aria-hidden="true">
